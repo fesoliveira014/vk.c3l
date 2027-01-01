@@ -104,7 +104,7 @@ alias CmdSetViewportFn @private = fn void(CommandBuffer command_buffer, uint fir
 alias CmdSetScissorFn @private = fn void(CommandBuffer command_buffer, uint first_scissor, uint scissor_count, Rect2D* p_scissors);
 alias CmdSetLineWidthFn @private = fn void(CommandBuffer command_buffer, float line_width);
 alias CmdSetDepthBiasFn @private = fn void(CommandBuffer command_buffer, float depth_bias_constant_factor, float depth_bias_clamp, float depth_bias_slope_factor);
-alias CmdSetBlendConstantsFn @private = fn void(CommandBuffer command_buffer, float[4] blend_constants);
+alias CmdSetBlendConstantsFn @private = fn void(CommandBuffer command_buffer, float* blend_constants);
 alias CmdSetDepthBoundsFn @private = fn void(CommandBuffer command_buffer, float min_depth_bounds, float max_depth_bounds);
 alias CmdSetStencilCompareMaskFn @private = fn void(CommandBuffer command_buffer, StencilFaceFlags face_mask, uint compare_mask);
 alias CmdSetStencilWriteMaskFn @private = fn void(CommandBuffer command_buffer, StencilFaceFlags face_mask, uint write_mask);
@@ -1739,7 +1739,7 @@ fn void cmd_set_line_width(CommandBuffer command_buffer, float line_width) @expo
 
 fn void cmd_set_depth_bias(CommandBuffer command_buffer, float depth_bias_constant_factor, float depth_bias_clamp, float depth_bias_slope_factor) @export("vkCmdSetDepthBias") @private => table.cmd_set_depth_bias(command_buffer, depth_bias_constant_factor, depth_bias_clamp, depth_bias_slope_factor);
 
-fn void cmd_set_blend_constants(CommandBuffer command_buffer, float[4] blend_constants) @export("vkCmdSetBlendConstants") @private => table.cmd_set_blend_constants(command_buffer, blend_constants);
+fn void cmd_set_blend_constants(CommandBuffer command_buffer, float* blend_constants) @export("vkCmdSetBlendConstants") @private => table.cmd_set_blend_constants(command_buffer, blend_constants);
 
 fn void cmd_set_depth_bounds(CommandBuffer command_buffer, float min_depth_bounds, float max_depth_bounds) @export("vkCmdSetDepthBounds") @private => table.cmd_set_depth_bounds(command_buffer, min_depth_bounds, max_depth_bounds);
 
